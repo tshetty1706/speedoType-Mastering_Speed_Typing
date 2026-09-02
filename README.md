@@ -1,1 +1,1 @@
-
+SPEEDOTYPE
