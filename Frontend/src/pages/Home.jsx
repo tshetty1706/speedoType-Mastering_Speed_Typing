@@ -7,9 +7,10 @@ import { statsApi, tracksApi } from '../services/api'
 import { useAuth } from '../context/AuthContext'
 
 export default function Home() {
-  const { isAuthenticated } = useAuth()
-  const [stats, setStats] = useState(undefined)
+  const { isAuthenticated, loading: authLoading } = useAuth()
+  const [stats, setStats] = useState(null)
   const [statsLoading, setStatsLoading] = useState(false)
+  const [statsError, setStatsError] = useState(null)
   const [tracks, setTracks] = useState(DEFAULT_TRACKS)
 
   useEffect(() => {
@@ -33,37 +34,43 @@ export default function Home() {
   }, [])
 
   useEffect(() => {
-    if (!isAuthenticated) {
-      setStats(undefined)
+    if (authLoading || !isAuthenticated) {
+      setStats(null)
+      setStatsError(null)
+      setStatsLoading(false)
       return
     }
 
     let active = true
     setStatsLoading(true)
+    setStatsError(null)
 
-    async function fetchStats() {
+    async function fetchMyStats() {
       try {
-        const { data } = await statsApi.getStats()
-        if (active && data?.stats) {
-          setStats(data.stats)
+        const { data } = await statsApi.getMyStats()
+        if (active) {
+          setStats(data || null)
         }
       } catch {
-        if (active) setStats(undefined)
+        if (active) {
+          setStats(null)
+          setStatsError(true)
+        }
       } finally {
         if (active) setStatsLoading(false)
       }
     }
 
-    fetchStats()
+    fetchMyStats()
     return () => {
       active = false
     }
-  }, [isAuthenticated])
+  }, [isAuthenticated, authLoading])
 
   return (
     <main>
       <HeroSection />
-      <StatsStrip stats={stats} loading={statsLoading} />
+      <StatsStrip stats={stats} loading={statsLoading} error={statsError} />
       <TypingTracks tracks={tracks} />
       <FooterBanner />
     </main>

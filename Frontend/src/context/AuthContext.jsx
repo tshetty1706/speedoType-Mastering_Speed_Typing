@@ -6,13 +6,16 @@ const AuthContext = createContext(null)
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true)
+  const [firstLoginUsername, setFirstLoginUsername] = useState(null)
 
   const refreshUser = useCallback(async () => {
     try {
       const { data } = await authApi.getMe()
       setUser(data?.user || null)
+      return data?.user || null
     } catch {
       setUser(null)
+      return null
     } finally {
       setLoading(false)
     }
@@ -21,6 +24,17 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     refreshUser()
   }, [refreshUser])
+
+  const completeLogin = (loggedInUser, isFirstLogin = false) => {
+    setUser(loggedInUser)
+    if (isFirstLogin && loggedInUser?.username) {
+      setFirstLoginUsername(loggedInUser.username)
+    }
+  }
+
+  const dismissFirstLoginModal = () => {
+    setFirstLoginUsername(null)
+  }
 
   const loginWithGoogle = () => {
     window.location.href = authApi.getGoogleLoginUrl()
@@ -31,6 +45,7 @@ export function AuthProvider({ children }) {
       await authApi.logout()
     } finally {
       setUser(null)
+      setFirstLoginUsername(null)
     }
   }
 
@@ -40,6 +55,9 @@ export function AuthProvider({ children }) {
         user,
         isAuthenticated: Boolean(user),
         loading,
+        firstLoginUsername,
+        completeLogin,
+        dismissFirstLoginModal,
         loginWithGoogle,
         logout,
         refreshUser,

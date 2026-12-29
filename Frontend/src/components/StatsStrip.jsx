@@ -1,32 +1,34 @@
 import { Trophy, Target, BarChart3, Star } from 'lucide-react'
+import { useAuth } from '../context/AuthContext'
 
-const DEFAULT_STATS = {
-  bestSpeed: 98,
-  bestAccuracy: 99,
-  totalRaces: 12,
-  topTrack: 'Quotes',
-}
+export default function StatsStrip({ stats = null, loading = false, error = null }) {
+  const { isAuthenticated, loading: authLoading } = useAuth()
 
-export default function StatsStrip({ stats = DEFAULT_STATS, loading = false }) {
+  if (authLoading || !isAuthenticated) {
+    return null
+  }
+
+  const hasData = stats && typeof stats === 'object'
+
   const items = [
     {
       label: 'Your Best Speed',
-      value: `${stats.bestSpeed ?? DEFAULT_STATS.bestSpeed} WPM`,
+      value: hasData ? `${stats.bestSpeed} WPM` : '0 WPM',
       icon: Trophy,
     },
     {
       label: 'Your Best Accuracy',
-      value: `${stats.bestAccuracy ?? DEFAULT_STATS.bestAccuracy}%`,
+      value: hasData ? `${stats.bestAccuracy}%` : '0%',
       icon: Target,
     },
     {
       label: 'Total Races',
-      value: `${stats.totalRaces ?? DEFAULT_STATS.totalRaces}`,
+      value: hasData ? `${stats.totalRaces}` : '0',
       icon: BarChart3,
     },
     {
       label: 'Top Track',
-      value: stats.topTrack || DEFAULT_STATS.topTrack,
+      value: hasData ? stats.topTrack || 'Not Set' : 'Not Set',
       icon: Star,
     },
   ]
@@ -65,7 +67,7 @@ export default function StatsStrip({ stats = DEFAULT_STATS, loading = false }) {
                   {label}
                 </p>
                 <p className="font-sport text-lg font-bold italic text-[var(--primary)] sm:text-xl">
-                  {loading ? '—' : value}
+                  {loading ? '—' : error ? 'Unavailable' : value}
                 </p>
               </div>
             </div>
