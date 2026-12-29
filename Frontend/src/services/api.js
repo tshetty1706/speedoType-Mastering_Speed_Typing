@@ -9,13 +9,15 @@ const api = axios.create({
 })
 
 export const authApi = {
+  register: (payload) => api.post('/auth/register', payload),
+  login: (payload) => api.post('/auth/login', payload),
   getMe: () => api.get('/auth/me'),
   logout: () => api.post('/auth/logout'),
   getGoogleLoginUrl: () => `${api.defaults.baseURL}/auth/google`,
 }
 
 export const statsApi = {
-  getStats: () => api.get('/stats'),
+  getMyStats: () => api.get('/stats/me'),
 }
 
 export const tracksApi = {

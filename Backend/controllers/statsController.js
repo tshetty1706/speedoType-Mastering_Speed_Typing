@@ -15,34 +15,32 @@ export async function getUserStats(req, res) {
 
     if (results.length === 0) {
       return res.json({
-        stats: {
-          bestSpeed: 0,
-          bestAccuracy: 0,
-          totalRaces: 0,
-          topTrack: '—',
-        },
+        bestSpeed: 0,
+        bestAccuracy: 0,
+        totalRaces: 0,
+        topTrack: 'Not Set',
       })
     }
 
     let bestSpeed = 0
     let bestAccuracy = 0
-    const trackCounts = {}
+    let bestTrackSlug = null
+    let bestTrackWpm = -1
 
     for (const r of results) {
       if (r.wpm > bestSpeed) bestSpeed = r.wpm
       if (r.accuracy > bestAccuracy) bestAccuracy = r.accuracy
-      trackCounts[r.track] = (trackCounts[r.track] || 0) + 1
+      if (r.wpm > bestTrackWpm) {
+        bestTrackWpm = r.wpm
+        bestTrackSlug = r.track
+      }
     }
 
-    const topTrackSlug = Object.entries(trackCounts).sort((a, b) => b[1] - a[1])[0]?.[0]
-
     return res.json({
-      stats: {
-        bestSpeed: Math.round(bestSpeed),
-        bestAccuracy: Math.round(bestAccuracy),
-        totalRaces: results.length,
-        topTrack: TRACK_LABELS[topTrackSlug] || topTrackSlug || '—',
-      },
+      bestSpeed: Math.round(bestSpeed),
+      bestAccuracy: Math.round(bestAccuracy),
+      totalRaces: results.length,
+      topTrack: TRACK_LABELS[bestTrackSlug] || 'Not Set',
     })
   } catch {
     return res.status(500).json({ message: 'Failed to retrieve statistics' })
