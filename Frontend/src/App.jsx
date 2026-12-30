@@ -12,7 +12,7 @@ import About from './pages/About'
 import SignIn from './pages/SignIn'
 import SignUp from './pages/SignUp'
 
-const HIDE_NAVBAR_ROUTES = ['/signin', '/signup']
+const HIDE_NAVBAR_ROUTES = ['/signin', '/signup', '/test']
 
 function AppShell() {
   const { pathname } = useLocation()

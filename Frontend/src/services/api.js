@@ -20,6 +20,13 @@ export const statsApi = {
   getMyStats: () => api.get('/stats/me'),
 }
 
+export const typingApi = {
+  saveResult: (payload) => api.post('/typing-results', payload),
+  getHistory: (params) => api.get('/typing-results', { params }),
+  getStats: () => api.get('/typing-results/stats'),
+  getRecent: () => api.get('/typing-results/recent'),
+}
+
 export const tracksApi = {
   getTracks: () => api.get('/tracks'),
 }

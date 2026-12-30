@@ -1,0 +1,112 @@
+{
+  "tracks": {
+    "randomWords": {
+      "easy": [
+        { "id": "rw_e_001", "text": "the quick brown fox jumps over the lazy dog and runs down the warm hill", "category": "randomWords", "difficulty": "easy", "wordCount": 15 },
+        { "id": "rw_e_002", "text": "sun blue tree wind boat road home lamp book desk cup door key rain snow", "category": "randomWords", "difficulty": "easy", "wordCount": 15 },
+        { "id": "rw_e_003", "text": "fast car race track win lap flag stop go turn left right road map mile", "category": "randomWords", "difficulty": "easy", "wordCount": 15 },
+        { "id": "rw_e_004", "text": "play game jump kick run walk talk read sing draw paint cook bake eat drink", "category": "randomWords", "difficulty": "easy", "wordCount": 15 },
+        { "id": "rw_e_005", "text": "bird fish cat dog frog bear duck wolf deer lion seal crab moth ant bee", "category": "randomWords", "difficulty": "easy", "wordCount": 15 },
+        { "id": "rw_e_006", "text": "day night time week year hour noon dusk dawn moon star sky cloud mist fog", "category": "randomWords", "difficulty": "easy", "wordCount": 15 },
+        { "id": "rw_e_007", "text": "red green gold pink gray soft hard warm cool loud calm neat pure true kind", "category": "randomWords", "difficulty": "easy", "wordCount": 15 },
+        { "id": "rw_e_008", "text": "hand foot eye ear nose face hair neck back arm leg knee palm chin lip", "category": "randomWords", "difficulty": "easy", "wordCount": 15 },
+        { "id": "rw_e_009", "text": "rice milk soup bread fruit apple pear plum fig lime mint corn bean pea nut", "category": "randomWords", "difficulty": "easy", "wordCount": 15 },
+        { "id": "rw_e_010", "text": "pen ink page note list name card box bag ring bell clock wire cord plug", "category": "randomWords", "difficulty": "easy", "wordCount": 15 },
+        { "id": "rw_e_011", "text": "lake pond wave tide sand rock cave peak path farm barn well gate yard roof", "category": "randomWords", "difficulty": "easy", "wordCount": 15 },
+        { "id": "rw_e_012", "text": "hope love joy care help gift wish plan goal step move push pull lift drop", "category": "randomWords", "difficulty": "easy", "wordCount": 15 }
+      ],
+      "medium": [
+        { "id": "rw_m_001", "text": "velocity circuit turbocharge gearshift throttle brakes corner asphalt traction pitstop telemetry podium", "category": "randomWords", "difficulty": "medium", "wordCount": 12 },
+        { "id": "rw_m_002", "text": "keyboard rhythm accuracy practice endurance milestone progress pattern balance focus precision momentum", "category": "randomWords", "difficulty": "medium", "wordCount": 12 },
+        { "id": "rw_m_003", "text": "mountain horizon valley forest meadow canyon river glacier desert island harbor compass", "category": "randomWords", "difficulty": "medium", "wordCount": 12 },
+        { "id": "rw_m_004", "text": "browser network server packet router latency firewall cookie session cluster storage backup", "category": "randomWords", "difficulty": "medium", "wordCount": 12 },
+        { "id": "rw_m_005", "text": "morning journal chapter canvas lantern window garden terrace kitchen balcony corridor library", "category": "randomWords", "difficulty": "medium", "wordCount": 12 },
+        { "id": "rw_m_006", "text": "courage patience wisdom honesty respect kindness loyalty humor wonder clarity resolve spirit", "category": "randomWords", "difficulty": "medium", "wordCount": 12 },
+        { "id": "rw_m_007", "text": "energy gravity magnet optics plasma carbon oxygen helium copper quartz marble granite", "category": "randomWords", "difficulty": "medium", "wordCount": 12 },
+        { "id": "rw_m_008", "text": "melody harmony chorus tempo rhythm guitar violin trumpet drums flute cello cymbal", "category": "randomWords", "difficulty": "medium", "wordCount": 12 },
+        { "id": "rw_m_009", "text": "voyage passport luggage ticket station bridge tunnel avenue harbor beacon anchor voyage", "category": "randomWords", "difficulty": "medium", "wordCount": 12 },
+        { "id": "rw_m_010", "text": "strategy budget market profit growth client vendor report target launch margin review", "category": "randomWords", "difficulty": "medium", "wordCount": 12 }
+      ],
+      "hard": [
+        { "id": "rw_h_001", "text": "acceleration aerodynamics chrysanthemum synchronization kaleidoscope equilibrium labyrinthine phenomenon quintessential", "category": "randomWords", "difficulty": "hard", "wordCount": 9 },
+        { "id": "rw_h_002", "text": "cryptography polymorphism asynchronous microservice serialization virtualization orchestration observability", "category": "randomWords", "difficulty": "hard", "wordCount": 8 },
+        { "id": "rw_h_003", "text": "jurisprudence metamorphosis conscientious entrepreneurial juxtapose reconnaissance serendipity", "category": "randomWords", "difficulty": "hard", "wordCount": 7 },
+        { "id": "rw_h_004", "text": "thermodynamics electromagnetic spectroscopy photosynthesis bioluminescence chromatography", "category": "randomWords", "difficulty": "hard", "wordCount": 6 },
+        { "id": "rw_h_005", "text": "extraordinary perseverance architecture infrastructure optimization sustainability interoperability", "category": "randomWords", "difficulty": "hard", "wordCount": 7 },
+        { "id": "rw_h_006", "text": "unpredictable choreography phosphorescent constellation reminiscence idiosyncratic", "category": "randomWords", "difficulty": "hard", "wordCount": 6 }
+      ]
+    },
+    "poems": {
+      "easy": [
+        { "id": "pm_e_001", "text": "The morning sun begins to rise, painting gold across the skies. Soft winds whisper through the trees, carrying songs upon the breeze.", "category": "poems", "difficulty": "easy", "wordCount": 23 },
+        { "id": "pm_e_002", "text": "Little waves roll to the shore, dancing lightly evermore. Shells are hiding in the sand, waiting for a gentle hand.", "category": "poems", "difficulty": "easy", "wordCount": 20 },
+        { "id": "pm_e_003", "text": "Stars are glowing bright tonight, filling dark with silver light. Quiet rivers softly flow, where the sleepy willows grow.", "category": "poems", "difficulty": "easy", "wordCount": 19 },
+        { "id": "pm_e_004", "text": "Raindrops tap upon the glass, watching rolling storm clouds pass. Then a rainbow bends up high, smiling wide across the sky.", "category": "poems", "difficulty": "easy", "wordCount": 22 },
+        { "id": "pm_e_005", "text": "A tiny bird begins to sing, welcoming the warmth of spring. Flowers open in the sun, greeting morning one by one.", "category": "poems", "difficulty": "easy", "wordCount": 21 }
+      ],
+      "medium": [
+        { "id": "pm_m_001", "text": "Beyond the ridge where shadows lean, the quiet pines remain serene. Through drifting mist and amber light, the winding trail fades out of sight.", "category": "poems", "difficulty": "medium", "wordCount": 24 },
+        { "id": "pm_m_002", "text": "The city hums with neon rain, reflections racing down the lane. Each passing headlight carves a spark, then vanishes into the dark.", "category": "poems", "difficulty": "medium", "wordCount": 22 },
+        { "id": "pm_m_003", "text": "Listen to the ocean tide, pulling restless thoughts aside. Every crest returns to foam, teaching wandering hearts of home.", "category": "poems", "difficulty": "medium", "wordCount": 19 },
+        { "id": "pm_m_004", "text": "Autumn leaves in crimson flight drift beneath the fading light. Winter waits beyond the hill, calm and crystalline and still.", "category": "poems", "difficulty": "medium", "wordCount": 20 }
+      ],
+      "hard": [
+        { "id": "pm_h_001", "text": "Through labyrinthine corridors of memory and time, echo fragments of a cadence half-forgotten, half-sublime. Where silver constellations fracture across the midnight tide, resilient spirits navigate without a chart or guide.", "category": "poems", "difficulty": "hard", "wordCount": 29 },
+        { "id": "pm_h_002", "text": "Beneath the vaulted firmament where phosphor embers gleam, the architect of solitude constructs an endless dream. Each syllable a lantern swung against the gathering gloom, transforming silence into song inside a quiet room.", "category": "poems", "difficulty": "hard", "wordCount": 33 },
+        { "id": "pm_h_003", "text": "No tempest bends the iron root that anchors deep below; though cataracts may roar above and bitter zephyrs blow. Persistence carves the granite cliff, unhurried yet assured, until the jagged silhouette becomes a shape endured.", "category": "poems", "difficulty": "hard", "wordCount": 33 }
+      ]
+    },
+    "quotes": {
+      "easy": [
+        { "id": "qt_e_001", "text": "Practice makes progress every single day.", "category": "quotes", "difficulty": "easy", "wordCount": 6 },
+        { "id": "qt_e_002", "text": "Small steps lead to big wins over time.", "category": "quotes", "difficulty": "easy", "wordCount": 8 },
+        { "id": "qt_e_003", "text": "Stay calm, stay focused, and keep moving forward.", "category": "quotes", "difficulty": "easy", "wordCount": 8 },
+        { "id": "qt_e_004", "text": "Great things begin with one simple choice.", "category": "quotes", "difficulty": "easy", "wordCount": 7 },
+        { "id": "qt_e_005", "text": "Every expert was once a beginner who kept trying.", "category": "quotes", "difficulty": "easy", "wordCount": 9 },
+        { "id": "qt_e_006", "text": "Good habits built today shape a brighter tomorrow.", "category": "quotes", "difficulty": "easy", "wordCount": 8 }
+      ],
+      "medium": [
+        { "id": "qt_m_001", "text": "Discipline is choosing between what you want now and what you want most.", "category": "quotes", "difficulty": "medium", "wordCount": 13 },
+        { "id": "qt_m_002", "text": "Speed follows accuracy; when you master control, velocity arrives naturally.", "category": "quotes", "difficulty": "medium", "wordCount": 10 },
+        { "id": "qt_m_003", "text": "Do not wait for ideal conditions; sharpen your craft right where you stand.", "category": "quotes", "difficulty": "medium", "wordCount": 13 },
+        { "id": "qt_m_004", "text": "Consistency transforms ordinary effort into extraordinary results over months and years.", "category": "quotes", "difficulty": "medium", "wordCount": 11 },
+        { "id": "qt_m_005", "text": "Focus on the line directly ahead, and the distance behind will take care of itself.", "category": "quotes", "difficulty": "medium", "wordCount": 16 }
+      ],
+      "hard": [
+        { "id": "qt_h_001", "text": "Excellence is rarely the consequence of a single dramatic breakthrough; rather, it emerges from the relentless compounding of deliberate, measurable refinements executed with unwavering patience.", "category": "quotes", "difficulty": "hard", "wordCount": 24 },
+        { "id": "qt_h_002", "text": "Precision under pressure distinguishes mastery from mere familiarity; anyone can move swiftly on an empty straightaway, yet champions maintain composure through the sharpest hairpins.", "category": "quotes", "difficulty": "hard", "wordCount": 24 },
+        { "id": "qt_h_003", "text": "Curiosity ignites exploration, skepticism refines hypotheses, and disciplined perseverance converts fragile ideas into enduring systems that outlast fleeting enthusiasm.", "category": "quotes", "difficulty": "hard", "wordCount": 18 }
+      ]
+    },
+    "stories": {
+      "easy": [
+        { "id": "st_e_001", "text": "Sam woke up early to catch the morning train. The station was quiet and cool. He bought a warm cup of tea and sat by the window. As the train began to move, the sun rose over the green fields and tiny towns rolled past like pages in a book.", "category": "stories", "difficulty": "easy", "wordCount": 49 },
+        { "id": "st_e_002", "text": "Maya found an old bike in the garage behind some boxes. Its tires were flat and the bell was dusty. With help from her brother, she cleaned the frame, oiled the chain, and filled the tires with air. By evening, she rode smoothly down the quiet lane smiling all the way.", "category": "stories", "difficulty": "easy", "wordCount": 51 },
+        { "id": "st_e_003", "text": "A small dog named Milo loved chasing fallen leaves in the park. Every afternoon he waited by the front door until his leash clicked. Once outside, he ran in wide happy circles, stopping only when someone tossed his bright red ball across the lawn.", "category": "stories", "difficulty": "easy", "wordCount": 44 }
+      ],
+      "medium": [
+        { "id": "st_m_001", "text": "The night circuit gleamed beneath rows of floodlights as the final countdown echoed across the paddock. Drivers gripped their wheels, watching the starting lights flicker from amber to green. With a sharp roar of engines, the pack surged down the straightaway, carving tight lines through the opening chicane while sparks danced faintly along the asphalt.", "category": "stories", "difficulty": "medium", "wordCount": 56 },
+        { "id": "st_m_002", "text": "When the lighthouse beacon flickered out during the coastal storm, Elena climbed the winding iron staircase carrying a spare lantern. Wind rattled the thick glass panes above the churning harbor. With steady hands she reconnected the copper relay, and moments later a brilliant arc of light swept safely across the dark water once more.", "category": "stories", "difficulty": "medium", "wordCount": 55 }
+      ],
+      "hard": [
+        { "id": "st_h_001", "text": "Deep beneath the observatory dome, where cryogenic cooling fans hummed in relentless synchronization, the astronomer recalibrated the interferometer array. Outside, subzero gusts sculpted ridges across the plateau, yet inside every instrument remained calibrated to sub-millimeter tolerances. When the faint spectroscopic signature finally stabilized across the monitor, years of meticulous hypothesis testing crystallized into undeniable confirmation.", "category": "stories", "difficulty": "hard", "wordCount": 55 },
+        { "id": "st_h_002", "text": "Navigating the fog-shrouded archipelago demanded extraordinary concentration. Every acoustic ping from the sonar translated invisible bathymetry into fleeting emerald contours across the bridge display. The captain adjusted thrust by fractional increments, balancing unpredictable tidal currents against the vessel's momentum until the sheltered harbor emerged serenely from the luminous mist.", "category": "stories", "difficulty": "hard", "wordCount": 49 }
+      ]
+    },
+    "paragraphs": {
+      "easy": [
+        { "id": "pg_e_001", "text": "Typing is a useful skill that helps you work faster and communicate clearly. When you keep your fingers on the home row, it becomes much easier to reach every key without looking down. Start slow, focus on hitting the right letters, and speed will come naturally with daily practice.", "category": "paragraphs", "difficulty": "easy", "wordCount": 50 },
+        { "id": "pg_e_002", "text": "Drinking enough water each day keeps your body active and your mind sharp. Many people forget to drink water when they are busy with school or work. Keeping a reusable bottle on your desk is a simple habit that makes staying hydrated easy throughout the entire day.", "category": "paragraphs", "difficulty": "easy", "wordCount": 47 },
+        { "id": "pg_e_003", "text": "Parks and green spaces make cities better places to live. They give families room to walk, play, and relax under the shade of tall trees. Even a short walk outside after a long afternoon can lift your mood and help you feel fresh again.", "category": "paragraphs", "difficulty": "easy", "wordCount": 45 }
+      ],
+      "medium": [
+        { "id": "pg_m_001", "text": "Modern web applications rely on fast feedback loops to feel responsive. Whether a user is clicking a button, filtering a dataset, or typing at high speed, minimizing latency creates an effortless experience. Clean architecture, efficient state updates, and thoughtful caching all contribute to software that feels immediate and reliable.", "category": "paragraphs", "difficulty": "medium", "wordCount": 48 },
+        { "id": "pg_m_002", "text": "Solar and wind power have grown rapidly over the past decade as battery storage technology has improved. Grid operators now balance renewable output with smart forecasting tools that predict weather patterns hours in advance. These innovations help communities reduce carbon emissions while keeping electricity dependable year-round.", "category": "paragraphs", "difficulty": "medium", "wordCount": 46 }
+      ],
+      "hard": [
+        { "id": "pg_h_001", "text": "Distributed systems engineer resilience through redundancy, graceful degradation, and deterministic failover strategies. When network partitions inevitably occur between geographically separated regions, architects must consciously balance consistency against availability according to strict business invariants. Comprehensive observability—combining structured telemetry, distributed tracing, and anomaly detection—transforms opaque failures into actionable diagnostics.", "category": "paragraphs", "difficulty": "hard", "wordCount": 46 },
+        { "id": "pg_h_002", "text": "Neuroplasticity demonstrates that deliberate motor-skill acquisition physically reorganizes synaptic pathways throughout adulthood. By alternating focused repetition with structured rest intervals, learners consolidate procedural memory far more efficiently than through unvaried marathon sessions. Over time, conscious keystroke planning recedes into effortless automaticity, freeing cognitive bandwidth for higher-order comprehension.", "category": "paragraphs", "difficulty": "hard", "wordCount": 47 }
+      ]
+    }
+  }
+}

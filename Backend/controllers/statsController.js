@@ -11,7 +11,7 @@ const TRACK_LABELS = {
 
 export async function getUserStats(req, res) {
   try {
-    const results = await TypingResult.find({ user: req.userId }).lean()
+    const results = await TypingResult.find({ userId: req.userId }).lean()
 
     if (results.length === 0) {
       return res.json({
