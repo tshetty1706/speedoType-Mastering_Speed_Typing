@@ -5,6 +5,7 @@ import authRoutes from './routes/authRoutes.js'
 import statsRoutes from './routes/statsRoutes.js'
 import tracksRoutes from './routes/tracksRoutes.js'
 import typingRoutes from './routes/typingRoutes.js'
+import userRoutes from './routes/userRoutes.js'
 
 const app = express()
 
@@ -25,6 +26,7 @@ app.use('/api/auth', authRoutes)
 app.use('/api/stats', statsRoutes)
 app.use('/api/tracks', tracksRoutes)
 app.use('/api/typing-results', typingRoutes)
+app.use('/api/user', userRoutes)
 
 app.use((req, res) => {
   res.status(404).json({ message: 'Route not found' })

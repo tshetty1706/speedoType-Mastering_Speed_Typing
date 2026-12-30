@@ -32,6 +32,18 @@ const userSchema = new mongoose.Schema({
     type: Date,
     default: null,
   },
+  typingSettings: {
+    difficulty: { type: String, enum: ['easy', 'medium', 'hard'], default: 'medium' },
+    track: {
+      type: String,
+      enum: ['random', 'numbers', 'poems', 'quotes', 'stories', 'paragraphs'],
+      default: 'random',
+    },
+    duration: { type: Number, enum: [15, 30, 60, 120], default: 60 },
+    textCase: { type: String, enum: ['lowercase', 'uppercase'], default: 'lowercase' },
+    punctuation: { type: Boolean, default: true },
+    soundEnabled: { type: Boolean, default: false },
+  },
   createdAt: {
     type: Date,
     default: Date.now,

@@ -27,6 +27,11 @@ export const typingApi = {
   getRecent: () => api.get('/typing-results/recent'),
 }
 
+export const userApi = {
+  getSettings: () => api.get('/user/settings'),
+  updateSettings: (payload) => api.patch('/user/settings', payload),
+}
+
 export const tracksApi = {
   getTracks: () => api.get('/tracks'),
 }

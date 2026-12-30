@@ -12,6 +12,7 @@ import {
   computeWordStats,
 } from '../utils/typingCalculator'
 import { useRaceAudio } from '../hooks/useRaceAudio'
+import { useTypingSettings } from '../hooks/useTypingSettings'
 import TypingSettings from '../components/typing/TypingSettings'
 import Speedometer from '../components/typing/Speedometer'
 import RacingCar from '../components/typing/RacingCar'
@@ -29,13 +30,15 @@ export default function TypingTest() {
   const [searchParams] = useSearchParams()
   const { user, isAuthenticated } = useAuth()
 
-  const track = searchParams.get('track') || 'random'
+  const { settings, updateSetting } = useTypingSettings()
+  const track = searchParams.get('track') || settings.track || 'random'
 
-  const [difficulty, setDifficulty] = useState('medium')
-  const [duration, setDuration] = useState(60)
-  const [textCase, setTextCase] = useState('lowercase')
-  const [punctuation, setPunctuation] = useState(true)
-  const [soundEnabled, setSoundEnabled] = useState(false)
+  const { difficulty, duration, textCase, punctuation, soundEnabled } = settings
+  const setDifficulty = (v) => updateSetting('difficulty', v)
+  const setDuration = (v) => updateSetting('duration', v)
+  const setTextCase = (v) => updateSetting('textCase', v)
+  const setPunctuation = (v) => updateSetting('punctuation', v)
+  const setSoundEnabled = (v) => updateSetting('soundEnabled', v)
 
   const [expectedText, setExpectedText] = useState('')
   const [typedText, setTypedText] = useState('')

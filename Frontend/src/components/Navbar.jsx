@@ -15,6 +15,7 @@ import {
   Settings,
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
+import { statsApi } from '../services/api'
 import ThemeToggle from './ThemeToggle'
 
 const NAV_ITEMS = [
@@ -61,7 +62,28 @@ export default function Navbar() {
   const { user, isAuthenticated, logout } = useAuth()
   const [mobileOpen, setMobileOpen] = useState(false)
   const [profileOpen, setProfileOpen] = useState(false)
+  const [miniStats, setMiniStats] = useState({ bestSpeed: 0, bestAccuracy: 0, totalRaces: 0 })
   const dropdownRef = useRef(null)
+
+  useEffect(() => {
+    if (!isAuthenticated || !profileOpen) return
+    let active = true
+    statsApi
+      .getMyStats()
+      .then(({ data }) => {
+        if (active && data) {
+          setMiniStats({
+            bestSpeed: data.bestSpeed ?? 0,
+            bestAccuracy: data.bestAccuracy ?? 0,
+            totalRaces: data.totalRaces ?? 0,
+          })
+        }
+      })
+      .catch(() => {})
+    return () => {
+      active = false
+    }
+  }, [isAuthenticated, profileOpen])
 
   useEffect(() => {
     function handleClickOutside(event) {
@@ -160,17 +182,23 @@ export default function Navbar() {
                   <div className="mx-3 mb-3 grid grid-cols-3 divide-x divide-[var(--border)] rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] py-2.5 text-center">
                     <div className="px-1">
                       <Trophy className="mx-auto h-4 w-4 text-[var(--primary)]" />
-                      <p className="mt-1 font-sport text-xs font-bold text-[var(--text)]">0 WPM</p>
+                      <p className="mt-1 font-sport text-xs font-bold text-[var(--text)]">
+                        {miniStats.bestSpeed} WPM
+                      </p>
                       <p className="text-[10px] text-[var(--text-secondary)]">Best Speed</p>
                     </div>
                     <div className="px-1">
                       <Target className="mx-auto h-4 w-4 text-[var(--primary)]" />
-                      <p className="mt-1 font-sport text-xs font-bold text-[var(--text)]">0%</p>
+                      <p className="mt-1 font-sport text-xs font-bold text-[var(--text)]">
+                        {miniStats.bestAccuracy}%
+                      </p>
                       <p className="text-[10px] text-[var(--text-secondary)]">Accuracy</p>
                     </div>
                     <div className="px-1">
                       <BarChart3 className="mx-auto h-4 w-4 text-[var(--primary)]" />
-                      <p className="mt-1 font-sport text-xs font-bold text-[var(--text)]">0</p>
+                      <p className="mt-1 font-sport text-xs font-bold text-[var(--text)]">
+                        {miniStats.totalRaces}
+                      </p>
                       <p className="text-[10px] text-[var(--text-secondary)]">Races</p>
                     </div>
                   </div>
