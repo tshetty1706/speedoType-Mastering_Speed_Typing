@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { BarChart3, Gauge, Target, Flag, Clock, ArrowRight } from 'lucide-react'
+import { BarChart3, Gauge, Target, Flag, Clock, ArrowRight, User } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
-import { typingApi } from '../services/api'
+import { typingApi, statsApi } from '../services/api'
 import StatsStrip from '../components/StatsStrip'
+import TimerRecords from '../components/stats/TimerRecords'
+import PerformanceOverview from '../components/stats/PerformanceOverview'
 
 const TRACK_LABELS = {
   random: 'Random Words',
@@ -15,9 +17,12 @@ const TRACK_LABELS = {
 }
 
 export default function Stats() {
-  const { isAuthenticated, loading: authLoading } = useAuth()
+  const { user, isAuthenticated, loading: authLoading } = useAuth()
   const [stats, setStats] = useState(null)
   const [recent, setRecent] = useState([])
+  const [timerRecords, setTimerRecords] = useState([])
+  const [overviewData, setOverviewData] = useState([])
+  const [range, setRange] = useState('7d')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(false)
 
@@ -28,11 +33,23 @@ export default function Stats() {
     setLoading(true)
     setError(false)
 
-    Promise.all([typingApi.getStats(), typingApi.getRecent()])
-      .then(([statsRes, recentRes]) => {
+    Promise.all([
+      typingApi.getStats(),
+      typingApi.getRecent(),
+      statsApi.getPerformanceOverview(range),
+    ])
+      .then(([statsRes, recentRes, overviewRes]) => {
         if (!active) return
         setStats(statsRes.data || null)
         setRecent(Array.isArray(recentRes.data?.results) ? recentRes.data.results : [])
+        setTimerRecords(
+          Array.isArray(overviewRes.data?.timerRecords) ? overviewRes.data.timerRecords : []
+        )
+        setOverviewData(
+          Array.isArray(overviewRes.data?.performanceOverview)
+            ? overviewRes.data.performanceOverview
+            : []
+        )
       })
       .catch(() => {
         if (active) setError(true)
@@ -44,7 +61,7 @@ export default function Stats() {
     return () => {
       active = false
     }
-  }, [isAuthenticated, authLoading])
+  }, [isAuthenticated, authLoading, range])
 
   if (!authLoading && !isAuthenticated) {
     return (
@@ -71,17 +88,20 @@ export default function Stats() {
 
   return (
     <main className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 lg:px-10">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-3">
-            <BarChart3 className="h-7 w-7 text-[var(--primary)]" />
-            <h1 className="font-sport text-3xl font-bold italic text-[var(--text)]">
-              Your Stats
-            </h1>
+      {/* User Profile Card (Username & Email) */}
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+        <div className="flex items-center gap-4">
+          <div className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[var(--primary)] bg-[var(--surface-muted)] font-sport text-xl font-bold text-[var(--primary)]">
+            {user?.username
+              ? user.username.charAt(0).toUpperCase()
+              : user?.email?.charAt(0).toUpperCase() || <User className="h-5 w-5" />}
           </div>
-          <p className="mt-1 text-sm text-[var(--text-secondary)]">
-            Real performance calculated from your completed typing races.
-          </p>
+          <div>
+            <h1 className="font-sport text-2xl font-bold italic text-[var(--text)]">
+              {user?.username || 'Racer'}
+            </h1>
+            <p className="text-xs text-[var(--text-secondary)] sm:text-sm">{user?.email}</p>
+          </div>
         </div>
         <Link
           to="/tracks"
@@ -149,6 +169,22 @@ export default function Stats() {
           </div>
         </section>
       )}
+
+
+      {/* Best Performance by Timer Duration */}
+      <div className="mt-6">
+        <TimerRecords records={timerRecords} loading={loading} />
+      </div>
+
+      {/* Performance Overview Interactive Graph */}
+      <div className="mt-6">
+        <PerformanceOverview
+          data={overviewData}
+          range={range}
+          onRangeChange={setRange}
+          loading={loading}
+        />
+      </div>
 
       {/* Recent Race History */}
       <section className="mt-8 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">

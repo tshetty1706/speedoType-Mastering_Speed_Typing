@@ -18,6 +18,8 @@ export const authApi = {
 
 export const statsApi = {
   getMyStats: () => api.get('/stats/me'),
+  getPerformanceOverview: (range = '7d') =>
+    api.get('/stats/performance-overview', { params: { range } }),
 }
 
 export const typingApi = {

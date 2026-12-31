@@ -79,7 +79,7 @@ export default function Navbar() {
           })
         }
       })
-      .catch(() => {})
+      .catch(() => { })
     return () => {
       active = false
     }
@@ -98,8 +98,8 @@ export default function Navbar() {
   const avatarLetter = user?.username
     ? user.username.charAt(0).toUpperCase()
     : user?.email
-    ? user.email.charAt(0).toUpperCase()
-    : 'T'
+      ? user.email.charAt(0).toUpperCase()
+      : 'T'
 
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--navbar-bg)] backdrop-blur-md transition-colors duration-200">
@@ -121,10 +121,9 @@ export default function Navbar() {
               to={to}
               end={end}
               className={({ isActive }) =>
-                `group relative flex h-16 items-center gap-2 px-1 text-sm font-semibold transition-colors ${
-                  isActive
-                    ? 'text-[var(--primary)]'
-                    : 'text-[var(--text-secondary)] hover:text-[var(--text)]'
+                `group relative flex h-16 items-center gap-2 px-1 text-sm font-semibold transition-colors ${isActive
+                  ? 'text-[var(--primary)]'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text)]'
                 }`
               }
             >
@@ -133,11 +132,10 @@ export default function Navbar() {
                   <Icon className="h-4 w-4" />
                   <span>{label}</span>
                   <span
-                    className={`absolute bottom-0 left-0 right-0 h-[3px] rounded-t-full bg-[var(--primary)] transition-transform duration-200 ${
-                      isActive
+                    className={`absolute bottom-0 left-0 right-0 h-[3px] rounded-t-full bg-[var(--primary)] transition-transform duration-200 ${isActive
                         ? 'scale-x-100 shadow-[0_0_10px_var(--primary)]'
                         : 'scale-x-0 group-hover:scale-x-50'
-                    }`}
+                      }`}
                   />
                 </>
               )}
@@ -218,14 +216,6 @@ export default function Navbar() {
                       onClick={() => setProfileOpen(false)}
                       className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-[var(--text)] hover:bg-[var(--surface-muted)]"
                     >
-                      <Flag className="h-4 w-4 text-[var(--text-secondary)]" />
-                      <span>Race History</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setProfileOpen(false)}
-                      className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-[var(--text)] hover:bg-[var(--surface-muted)]"
-                    >
                       <Settings className="h-4 w-4 text-[var(--text-secondary)]" />
                       <span>Settings</span>
                     </button>
@@ -291,10 +281,9 @@ export default function Navbar() {
                 end={end}
                 onClick={() => setMobileOpen(false)}
                 className={({ isActive }) =>
-                  `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors ${
-                    isActive
-                      ? 'bg-[var(--primary-soft)] text-[var(--primary)]'
-                      : 'text-[var(--text-secondary)] hover:bg-[var(--surface-muted)] hover:text-[var(--text)]'
+                  `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors ${isActive
+                    ? 'bg-[var(--primary-soft)] text-[var(--primary)]'
+                    : 'text-[var(--text-secondary)] hover:bg-[var(--surface-muted)] hover:text-[var(--text)]'
                   }`
                 }
               >
