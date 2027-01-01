@@ -6,7 +6,7 @@ A racing-inspired typing speed and accuracy practice web application built with 
 
 ```text
 Project8/
-├── Frontend/
+├── Frontend/   
 │   ├── public/
 │   ├── src/
 │   │   ├── assets/
