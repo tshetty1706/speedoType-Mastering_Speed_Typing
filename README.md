@@ -4,7 +4,7 @@ A racing-inspired typing speed and accuracy practice web application built with 
 
 ## Project Structure
 
-```text
+```text                
 Project8/
 ├── Frontend/   
 │   ├── public/
